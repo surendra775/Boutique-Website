@@ -1,0 +1,140 @@
+/* ---------- COLORS AND SIZES (change them here) ---------- */
+:root {
+  --pink: #e75480;
+  /* main pink */
+  --pink-light: #ffe4ec;
+  /* soft pink background */
+  --dark: #3a2a31;
+  /* text color */
+  --header-h: 80px;
+  /* height of the header */
+}
+
+/* Remove default spacing from all elements */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark);
+  background: #ffffff;
+}
+
+/* ---------- HEADER ---------- */
+.navbar {
+  position: fixed;
+  /* stays at the top when we scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  display: flex;
+  /* puts name and buttons in one row */
+  justify-content: space-between;
+  /* name on left, buttons on right */
+  align-items: center;
+  /* centers them vertically */
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 2px solid var(--pink);
+  /* the line under the header */
+  z-index: 1000;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  /* space between buttons */
+}
+
+/* Rounded buttons: Login, Cart, Contact us */
+.btn {
+  padding: 8px 20px;
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  /* very big radius = fully rounded */
+  color: var(--pink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+/* ---------- HERO ---------- */
+/* Empty space as tall as the screen. The image sits on top of it. */
+.hero {
+  height: 100vh;
+}
+
+/* The image. JavaScript changes left, top, width, height and radius. */
+.hero-image {
+  position: fixed;
+  z-index: 1001;
+  /* above the header, so it can sit inside it */
+  top: calc(var(--header-h) + 16px);
+  left: 16px;
+  width: calc(100vw - 32px);
+  height: calc(100vh - var(--header-h) - 32px);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(231, 84, 128, 0.25);
+
+  /* Your photo goes in images/boutique.jpg.
+     If the photo is missing, the pink gradient shows instead. */
+  background:
+    url('images/boutique.jpg') center / cover no-repeat,
+    linear-gradient(135deg, #ffb6c9, #e75480);
+}
+
+/* ---------- SECOND SECTION ---------- */
+.about {
+  min-height: 100vh;
+  padding: 120px 24px 40px;
+  text-align: center;
+  background: var(--pink-light);
+}
+
+.about h2 {
+  font-family: 'Verdana', serif;
+  font-size: 2.5rem;
+  color: var(--pink);
+}
+
+/* ---------- MOBILE PHONES ---------- */
+@media (max-width: 600px) {
+  :root {
+    --header-h: 70px;
+  }
+
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .nav-buttons {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
