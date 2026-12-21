@@ -33,12 +33,28 @@
   <!-- 2. HERO SPACE: an empty box that keeps room for the big image -->
   <section class="hero" id="hero"></section>
 
-  <!-- 3. THE IMAGE: one image, JavaScript changes its size when we scroll -->
-  <div class="hero-image" id="heroImage" role="img" aria-label="Boutique photo"></div>
+  <!-- 3. THE IMAGE: one image, JavaScript changes its size when we scroll.
+          When it is small, tapping it opens the lightbox below. -->
+  <div class="hero-image" id="heroImage" role="button" tabindex="0" aria-label="Boutique photo">
 
-  <!-- 4. SECOND SECTION: we will design this later -->
-  <section class="about" id="about">
-  </section>
+    <!-- Text on the big image. It fades away while the image shrinks. -->
+    <div class="hero-content" id="heroContent">
+      <h1>New Collection</h1>
+      <p>Style that feels like you</p>
+      <a href="#next-section" class="shop-btn">Shop Now</a>
+      <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
+    </div>
+
+  </div>
+
+  <!-- 4. LIGHTBOX: a popup that shows the photo in a bigger size -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-photo"></div>
+  </div>
+
+  <!-- 5. NEXT SECTION: empty for now, we will design it in the next part -->
+  <section class="next-section" id="next-section"></section>
 
   <!-- Our JavaScript file -->
   <script src="script.js"></script>

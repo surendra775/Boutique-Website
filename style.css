@@ -8,6 +8,11 @@
   /* text color */
   --header-h: 80px;
   /* height of the header */
+
+  /* Your photo goes in images/boutique.jpg.
+     If the photo is missing, the pink gradient shows instead. */
+  --photo: url('images/boutique.jpg') center / cover no-repeat,
+    linear-gradient(135deg, #ffb6c9, #e75480);
 }
 
 /* Remove default spacing from all elements */
@@ -93,26 +98,142 @@ body {
   height: calc(100vh - var(--header-h) - 32px);
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(231, 84, 128, 0.25);
-
-  /* Your photo goes in images/boutique.jpg.
-     If the photo is missing, the pink gradient shows instead. */
-  background:
-    url('images/boutique.jpg') center / cover no-repeat,
-    linear-gradient(135deg, #ffb6c9, #e75480);
+  background: var(--photo);
+  transition: box-shadow 0.3s;
 }
 
-/* ---------- SECOND SECTION ---------- */
-.about {
-  min-height: 100vh;
-  padding: 120px 24px 40px;
+/* JavaScript adds the class "is-small" when the image has shrunk.
+   Then it can be tapped, so we show a hand cursor and a pink ring. */
+.hero-image.is-small {
+  cursor: pointer;
+}
+
+.hero-image.is-small:hover {
+  box-shadow: 0 0 0 3px var(--pink);
+}
+
+/* Smooth scrolling when we click links like "Shop Now" */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- TEXT ON THE BIG IMAGE ---------- */
+.hero-image {
+  overflow: hidden;
+  /* text never comes out of the image when it is small */
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  /* covers the whole image */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* text near the bottom */
+  align-items: center;
+  padding: 24px 16px 56px;
   text-align: center;
-  background: var(--pink-light);
+  color: #ffffff;
+  /* dark shade at the bottom so the white text is easy to read */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 60%);
 }
 
-.about h2 {
-  font-family: 'Verdana', serif;
-  font-size: 2.5rem;
-  color: var(--pink);
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  /* bigger on big screens, smaller on phones */
+  line-height: 1.1;
+}
+
+.hero-content p {
+  margin: 8px 0 20px;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+}
+
+.shop-btn {
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.shop-btn:hover {
+  background: #c93f69;
+  /* a darker pink */
+  transform: scale(1.05);
+  /* grows a little */
+}
+
+/* The small arrow that bounces to say "scroll down" */
+.scroll-arrow {
+  position: absolute;
+  bottom: 12px;
+  font-size: 1.8rem;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- LIGHTBOX (popup photo) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  /* covers the whole screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(58, 42, 49, 0.85);
+  z-index: 2000;
+  /* above everything */
+  opacity: 0;
+  /* hidden by default */
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* JavaScript adds the class "open" to show it */
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-photo {
+  width: min(90vw, 700px);
+  height: min(80vh, 700px);
+  border-radius: 16px;
+  background: var(--photo);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: #ffffff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- NEXT SECTION (empty for now) ---------- */
+.next-section {
+  min-height: 100vh;
+  background: var(--pink-light);
 }
 
 /* ---------- MOBILE PHONES ---------- */
