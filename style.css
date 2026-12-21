@@ -43,10 +43,31 @@ body {
   align-items: center;
   /* centers them vertically */
   padding: 0 24px;
+  z-index: 1002;
+  /* above the image, so the name and buttons show on it */
+  pointer-events: none;
+  /* taps go through the empty part of the header */
+}
+
+/* The white background and the pink line are in their own layer.
+   It is hidden at the top and appears after scrolling. */
+.navbar-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
   background: #ffffff;
   border-bottom: 2px solid var(--pink);
   /* the line under the header */
   z-index: 1000;
+  /* below the image and the buttons */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+body.is-solid .navbar-bg {
+  opacity: 1;
 }
 
 .brand {
@@ -54,8 +75,12 @@ body {
   font-size: 1.4rem;
   line-height: 1.1;
   font-weight: 700;
-  color: var(--pink);
+  color: #ffffff;
+  /* white on top of the image */
   text-decoration: none;
+  pointer-events: auto;
+  /* the name can be clicked */
+  transition: color 0.3s;
 }
 
 .nav-buttons {
@@ -67,16 +92,35 @@ body {
 /* Rounded buttons: Login, Cart, Contact us */
 .btn {
   padding: 8px 20px;
-  border: 2px solid var(--pink);
+  border: 2px solid #ffffff;
+  /* white on top of the image */
   border-radius: 999px;
   /* very big radius = fully rounded */
-  color: var(--pink);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 500;
-  transition: background 0.3s, color 0.3s;
+  pointer-events: auto;
+  /* the buttons can be clicked */
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .btn:hover {
+  background: #ffffff;
+  color: var(--pink);
+}
+
+/* After scrolling, JavaScript adds the class "is-solid" to the page.
+   Then the name and buttons become pink on the white header. */
+body.is-solid .brand {
+  color: var(--pink);
+}
+
+body.is-solid .btn {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+body.is-solid .btn:hover {
   background: var(--pink);
   color: #ffffff;
 }
@@ -92,11 +136,12 @@ body {
   position: fixed;
   z-index: 1001;
   /* above the header, so it can sit inside it */
-  top: calc(var(--header-h) + 16px);
-  left: 16px;
-  width: calc(100vw - 32px);
-  height: calc(100vh - var(--header-h) - 32px);
-  border-radius: 16px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  /* the image covers the full screen */
+  border-radius: 0;
   box-shadow: 0 6px 20px rgba(231, 84, 128, 0.25);
   background: var(--photo);
   transition: box-shadow 0.3s;
@@ -135,8 +180,11 @@ html {
   padding: 24px 16px 56px;
   text-align: center;
   color: #ffffff;
-  /* dark shade at the bottom so the white text is easy to read */
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 60%);
+  /* dark shade at the top (behind the name and buttons)
+     and at the bottom (behind the text), so white text is easy to read */
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 25%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 60%);
 }
 
 .hero-content h1 {

@@ -19,14 +19,13 @@ function updateImage() {
   const screenWidth = document.documentElement.clientWidth;
   const screenHeight = window.innerHeight;
   const headerHeight = navbar.offsetHeight;
-  const margin = 16;
 
-  // BIG state (top of the page): image fills the screen below the header
-  const bigLeft = margin;
-  const bigTop = headerHeight + margin;
-  const bigWidth = screenWidth - margin * 2;
-  const bigHeight = screenHeight - headerHeight - margin * 2;
-  const bigRadius = 16;
+  // BIG state (top of the page): image fills the whole screen, behind the header
+  const bigLeft = 0;
+  const bigTop = 0;
+  const bigWidth = screenWidth;
+  const bigHeight = screenHeight;
+  const bigRadius = 0;
 
   // SMALL state (after scrolling): a circle next to the boutique name
   const smallSize = screenWidth < 600 ? 44 : 56;
@@ -59,6 +58,9 @@ function updateImage() {
   // The image counts as "small" when it is almost at the end of the movement
   isSmall = progress >= 0.98;
   heroImage.classList.toggle('is-small', isSmall);
+
+  // Soon after we start scrolling, the header changes to the white style with the pink line
+  document.body.classList.toggle('is-solid', progress > 0.05);
 }
 
 // ---------- LIGHTBOX (open the photo when the small circle is tapped) ----------
