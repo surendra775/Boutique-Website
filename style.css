@@ -4,6 +4,8 @@
   /* main pink */
   --pink-light: #ffe4ec;
   /* soft pink background */
+  --cream: #fff8f5;
+  /* warm cream, used for the page background */
   --dark: #3a2a31;
   /* text color */
   --header-h: 80px;
@@ -25,7 +27,7 @@
 body {
   font-family: 'Poppins', sans-serif;
   color: var(--dark);
-  background: #ffffff;
+  background: var(--cream);
 }
 
 /* ---------- HEADER ---------- */
@@ -57,9 +59,12 @@ body {
   left: 0;
   width: 100%;
   height: var(--header-h);
-  background: #ffffff;
+  background: linear-gradient(90deg, #fff5f8, #ffe4ec);
+  /* soft pink, from left to right */
   border-bottom: 2px solid var(--pink);
   /* the line under the header */
+  box-shadow: 0 4px 16px rgba(231, 84, 128, 0.2);
+  /* soft pink shadow under the header */
   z-index: 1000;
   /* below the image and the buttons */
   opacity: 0;
@@ -281,7 +286,7 @@ html {
 /* ---------- NEXT SECTION (empty for now) ---------- */
 .next-section {
   min-height: 100vh;
-  background: var(--pink-light);
+  background: linear-gradient(to bottom, var(--pink-light), var(--cream));
 }
 
 /* ---------- MOBILE PHONES ---------- */
