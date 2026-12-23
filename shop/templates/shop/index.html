@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,7 +15,7 @@
     rel="stylesheet">
 
   <!-- Our CSS file -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{% static 'shop/style.css' %}">
 </head>
 
 <body>
@@ -46,7 +47,7 @@
     <div class="hero-content" id="heroContent">
       <h1>New Collection</h1>
       <p>Style that feels like you</p>
-      <a href="#next-section" class="shop-btn">Shop Now</a>
+      <a href="#trending" class="shop-btn">Shop Now</a>
       <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
     </div>
 
@@ -58,11 +59,41 @@
     <div class="lightbox-photo"></div>
   </div>
 
-  <!-- 5. NEXT SECTION: empty for now, we will design it in the next part -->
-  <section class="next-section" id="next-section"></section>
+  <!-- 5. TRENDING FASHIONS: a row of dress cards. The cards are made by trending.js -->
+  <section class="trending" id="trending">
+    <h2 class="section-title">Trending fashions</h2>
 
-  <!-- Our JavaScript file -->
-  <script src="script.js"></script>
+    <div class="row-wrap">
+      <button class="arrow left" id="rowLeft" aria-label="Scroll left">&#8249;</button>
+
+      <!-- The row: users can swipe it sideways -->
+      <div class="card-row" id="cardRow"></div>
+
+      <button class="arrow right" id="rowRight" aria-label="Scroll right">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- 6. DRESS LIGHTBOX: bigger photos of one dress, also slidable -->
+  <div class="lightbox" id="dressLightbox" aria-hidden="true">
+    <button class="lightbox-close" id="dressLightboxClose" aria-label="Close">&times;</button>
+
+    <div class="dress-lightbox-box">
+      <h3 class="dress-lightbox-name" id="dressLightboxName"></h3>
+
+      <div class="dress-lightbox-frame">
+        <button class="arrow left" id="lightboxLeft" aria-label="Previous photo">&#8249;</button>
+        <div class="slider" id="dressLightboxSlider"></div>
+        <button class="arrow right" id="lightboxRight" aria-label="Next photo">&#8250;</button>
+      </div>
+
+      <div class="dots" id="dressLightboxDots"></div>
+    </div>
+  </div>
+
+  <!-- Our JavaScript files -->
+  {{ dresses|json_script:"dresses-data" }}
+  <script src="{% static 'shop/script.js' %}"></script>
+  <script src="{% static 'shop/trending.js' %}"></script>
 </body>
 
 </html>

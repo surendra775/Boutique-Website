@@ -283,10 +283,286 @@ html {
   cursor: pointer;
 }
 
-/* ---------- NEXT SECTION (empty for now) ---------- */
-.next-section {
+/* ---------- TRENDING FASHIONS ---------- */
+.trending {
   min-height: 100vh;
+  padding: 120px 0 60px;
+  /* the top space keeps the heading below the header */
   background: linear-gradient(to bottom, var(--pink-light), var(--cream));
+}
+
+.section-title {
+  margin-bottom: 28px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--pink);
+}
+
+/* The row of cards */
+.row-wrap {
+  position: relative;
+  /* the arrow buttons are placed inside it */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card-row {
+  display: flex;
+  gap: 20px;
+  /* space between cards */
+  padding: 8px 24px 24px;
+  overflow-x: auto;
+  /* the row can slide sideways */
+  scroll-snap-type: x mandatory;
+  /* cards stop neatly at the edge */
+  scroll-padding-left: 24px;
+  scrollbar-width: none;
+  /* hide the scrollbar */
+}
+
+.card-row::-webkit-scrollbar,
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* One dress card */
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  /* cards keep their size, they do not shrink */
+  width: min(280px, 72vw);
+  /* on phones the next card shows a little at the edge */
+  aspect-ratio: 3 / 4.3;
+  /* tall card, like your drawing */
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  box-shadow: 0 8px 24px rgba(231, 84, 128, 0.25);
+  background: #ffffff;
+}
+
+/* Dark shade at the top and bottom, so the white text is easy to read */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* taps go through to the photo */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 25%, transparent 65%, rgba(0, 0, 0, 0.5));
+}
+
+.card .slider {
+  position: absolute;
+  inset: 0;
+  /* the photos fill the whole card */
+  cursor: pointer;
+}
+
+/* Dress name: top left */
+.card-name {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Price: bottom left */
+.card-price {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Small dots for the photos (front, back, side...) */
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots[hidden] {
+  display: none;
+}
+
+.card .dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dot.active {
+  background: #ffffff;
+  transform: scale(1.3);
+}
+
+/* Color circles: bottom right */
+.color-options {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.color-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s;
+}
+
+.color-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  /* makes the tap area bigger for fingers */
+}
+
+.color-dot.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px #ffffff;
+  /* white ring around the chosen color */
+}
+
+/* The slider: photos side by side, slide to see the next one */
+.slider {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  /* each photo takes the full width */
+  height: 100%;
+  scroll-snap-align: center;
+  user-select: none;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the photo fills the space without stretching */
+}
+
+/* Colored boxes that show until we have real photos */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #ffffff;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.25)), var(--c);
+}
+
+/* Arrow buttons: only for computers with a mouse */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--pink);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.arrow.left {
+  left: 8px;
+}
+
+.arrow.right {
+  right: 8px;
+}
+
+@media (hover: none) {
+  .arrow {
+    display: none;
+  }
+
+  /* touch screens: just swipe */
+}
+
+/* ---------- DRESS LIGHTBOX (extra parts) ---------- */
+.dress-lightbox-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dress-lightbox-name {
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.dress-lightbox-frame {
+  position: relative;
+  width: min(90vw, 480px);
+  height: min(72vh, 620px);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.dress-lightbox-box .dots {
+  margin-top: 14px;
+}
+
+/* In the lightbox, show the whole photo (do not cut the edges) */
+.dress-lightbox-frame .slide img {
+  object-fit: contain;
+}
+
+.dress-lightbox-frame {
+  background: rgba(0, 0, 0, 0.35);
+  /* soft dark color behind the photo, in case of empty space */
 }
 
 /* ---------- MOBILE PHONES ---------- */
