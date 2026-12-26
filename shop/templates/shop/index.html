@@ -32,6 +32,7 @@
            To bring them back, remove the comment marks around those two lines. -->
       <!-- <a href="#" class="btn">Login</a> -->
       <!-- <a href="#" class="btn">Cart</a> -->
+      <a href="{% url 'catalog' %}" class="btn">Catalog</a>
       <a href="#" class="btn">Contact us</a>
     </nav>
   </header>
@@ -47,7 +48,7 @@
     <div class="hero-content" id="heroContent">
       <h1>New Collection</h1>
       <p>Style that feels like you</p>
-      <a href="#trending" class="shop-btn">Shop Now</a>
+      <a href="{% url 'catalog' %}" class="shop-btn">Shop Now</a>
       <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
     </div>
 
