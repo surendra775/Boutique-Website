@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog | Boutique Name</title>
+
+  <!-- Fonts from Google (same as the home page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- The home page CSS (header, cards, lightbox) and the catalog CSS -->
+  <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+  <link rel="stylesheet" href="{% static 'shop/catalog.css' %}">
+</head>
+
+<!-- "is-solid" makes the header white with the pink line from the start,
+     because this page has no big hero image behind it -->
+
+<body class="is-solid">
+
+  <!-- 1. HEADER -->
+  <div class="navbar-bg"></div>
+  <header class="navbar" id="navbar">
+    <a href="{% url 'home' %}" class="brand">Boutique<br>Name</a>
+
+    <nav class="nav-buttons">
+      <a href="{% url 'catalog' %}" class="btn">Catalog</a>
+      <a href="#" class="btn">Contact us</a>
+    </nav>
+  </header>
+
+  <!-- 2. CATALOG -->
+  <main class="catalog">
+
+    <!-- Title, section dropdown and grid button -->
+    <div class="catalog-top">
+      <h1 class="catalog-title">Catalog</h1>
+
+      <div class="catalog-controls">
+        <label for="sectionSelect">Select section</label>
+        <select id="sectionSelect">
+          <option value="all">All sections</option>
+          <!-- The other options are added by catalog.js -->
+        </select>
+
+        <button class="grid-btn" id="gridToggle" type="button" aria-pressed="false"
+          aria-label="Switch between sliding rows and grid" title="Grid view">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- The sections and cards are made by catalog.js -->
+    <div id="sections"></div>
+
+  </main>
+
+  <!-- 3. DRESS LIGHTBOX: bigger photos of one dress (no price, no buttons) -->
+  <div class="lightbox" id="dressLightbox" aria-hidden="true">
+    <button class="lightbox-close" id="dressLightboxClose" aria-label="Close">&times;</button>
+
+    <div class="dress-lightbox-box">
+      <h3 class="dress-lightbox-name" id="dressLightboxName"></h3>
+
+      <div class="dress-lightbox-frame">
+        <button class="arrow left" id="lightboxLeft" aria-label="Previous photo">&#8249;</button>
+        <div class="slider" id="dressLightboxSlider"></div>
+        <button class="arrow right" id="lightboxRight" aria-label="Next photo">&#8250;</button>
+      </div>
+
+      <div class="dots" id="dressLightboxDots"></div>
+    </div>
+  </div>
+
+  <!-- The sections from the database, handed to the JavaScript -->
+  {{ sections|json_script:"sections-data" }}
+  <script src="{% static 'shop/catalog.js' %}"></script>
+</body>
+
+</html>
